@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- Open this file in a browser, it will auto-download the icon PNGs -->
+<html>
+<body>
+<script>
+function makeIcon(size) {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+
+  // Background circle
+  ctx.fillStyle = "#1a73e8";
+  ctx.beginPath();
+  ctx.arc(size/2, size/2, size/2, 0, Math.PI*2);
+  ctx.fill();
+
+  // Bell shape (simplified)
+  const s = size / 48; // scale factor (designed at 48px)
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `bold ${Math.round(size * 0.55)}px serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("🔔", size/2, size/2);
+
+  canvas.toBlob((blob) => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `icon${size}.png`;
+    a.click();
+  });
+}
+[16, 48, 128].forEach(makeIcon);
+</script>
+<p>Icons are being downloaded…</p>
+</body>
+</html>
